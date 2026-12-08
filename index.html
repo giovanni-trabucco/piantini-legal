@@ -1,4 +1,77 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Piantini</title><meta http-equiv="refresh" content="0; url=privacy.html"></head>
-<body style="background:#EAF6FF"><a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Use</a></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>piantini</title>
+<meta name="description" content="A diary for your cries, to share with your friends.">
+<meta property="og:title" content="piantini">
+<meta property="og:description" content="A diary for your cries, to share with your friends.">
+<meta property="og:image" content="https://piantini.gtlabs.me/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root { --bg:#EAF6FF; --card:#fff; --ink:#16324F; --muted:#5B7A99; --primary:#2E9FF0; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0E1C2B; --card:#16283B; --ink:#E6F2FF; --muted:#9DB6CF; --primary:#5BBDF7; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+.card { background:var(--card); border-radius:24px; padding: 24px 22px; }
+h1 { font-size: 30px; line-height:1.2; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 28px 0 6px; }
+p, li { color: var(--ink); }
+.muted { color: var(--muted); font-size: 14px; }
+a { color: var(--primary); }
+.logo { font-size: 40px; font-weight: 900; color: var(--primary); letter-spacing: -1px; margin-bottom: 12px; }
+ul { padding-left: 22px; }
+
+body { font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 640px; padding-top: 56px; }
+.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+.brand img { width: 64px; height: 64px; border-radius: 15px; }
+.brand span { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; }
+h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 14px; text-wrap: balance; }
+.lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
+.what { background: var(--card); border: 1px solid rgba(46,159,240,.18); border-radius: 14px; padding: 6px 20px; margin: 0 0 28px; }
+.what p { margin: 14px 0; }
+.what b { display: block; }
+.soon { display: inline-block; font-weight: 600; color: var(--primary); border: 1.5px solid var(--primary); border-radius: 10px; padding: 8px 14px; }
+footer { margin-top: 48px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.it { display:none; }
+html[lang="it"] .en { display:none; } html[lang="it"] .it { display:inline; }
+html[lang="it"] div.it, html[lang="it"] p.it { display:block; }
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><img src="icon.png" alt=""><span>piantini</span></div>
+
+<h1><span class="en">A diary for your cries, to share with your friends.</span><span class="it">Il diario dei tuoi pianti, da condividere con gli amici.</span></h1>
+<p class="lead"><span class="en">Log every cry in a few seconds, see when and why it happens, and let your friends send you a hug.</span><span class="it">Registra ogni piantino in pochi secondi, scopri quando e perché succede, e lascia che gli amici ti mandino un abbraccio.</span></p>
+
+<div class="what">
+<p><b><span class="en">Log it</span><span class="it">Registralo</span></b>
+<span class="en">How hard, why, how long, the song that set you off, a photo, where you were.</span>
+<span class="it">Quanto forte, perché, quanto è durato, la canzone che ti ha fatto partire, una foto, dove eri.</span></p>
+<p><b><span class="en">Share it, or don't</span><span class="it">Condividilo, oppure no</span></b>
+<span class="en">Everything is private unless you share it with a small group of friends, who can react and talk about it.</span>
+<span class="it">Tutto resta privato, a meno che tu non lo condivida con un piccolo gruppo di amici, che possono reagire e parlarne.</span></p>
+<p><b><span class="en">Look back</span><span class="it">Guardati indietro</span></b>
+<span class="en">A calendar, your most common reasons, a map of where you cried, and badges along the way.</span>
+<span class="it">Un calendario, i motivi più frequenti, la mappa dei posti dove hai pianto e qualche medaglia lungo la strada.</span></p>
+</div>
+
+<span class="soon"><span class="en">Coming soon to the App Store</span><span class="it">Presto sull’App Store</span></span>
+
+<footer>
+<a href="privacy.html" class="en">Privacy policy</a><a href="privacy-it.html" class="it">Privacy</a>
+<a href="terms.html" class="en">Terms of use</a><a href="terms-it.html" class="it">Termini d’uso</a>
+<span><span class="en">Contact:</span><span class="it">Contatti:</span> support@gtlabs.me</span>
+</footer>
+</main>
+<script>
+  if ((navigator.language || '').toLowerCase().startsWith('it')) document.documentElement.lang = 'it';
+</script>
+</body>
+</html>
