@@ -30,7 +30,7 @@ body { font-family: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe
 main { max-width: 640px; padding-top: 56px; }
 .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
 .brand img { width: 64px; height: 64px; border-radius: 15px; }
-.brand span { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; }
+.brand > span { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; }
 h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 14px; text-wrap: balance; }
 .lead { font-size: 18px; color: var(--muted); margin: 0 0 28px; max-width: 34em; }
 .what { background: var(--card); border: 1px solid rgba(46,159,240,.18); border-radius: 14px; padding: 6px 20px; margin: 0 0 28px; }
@@ -41,6 +41,9 @@ h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 14p
 .hero { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 720px) { main.with-shot { max-width: 920px; } .with-shot .hero { grid-template-columns: 1fr 280px; } }
 .shot { width: 100%; max-width: 280px; justify-self: center; border-radius: 32px; border: 1px solid rgba(46,159,240,.25); }
+.lang { margin-left: auto; display: flex; border: 1.5px solid rgba(46,159,240,.35); border-radius: 999px; overflow: hidden; }
+.lang button { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 6px 12px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--primary); color: #fff; }
 footer { margin-top: 48px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .it { display:none; }
 html[lang="it"] .en { display:none; } html[lang="it"] .it { display:inline; }
@@ -49,7 +52,8 @@ html[lang="it"] div.it, html[lang="it"] p.it { display:block; }
 </head>
 <body>
 <main>
-<div class="brand"><img src="icon.png" alt=""><span>piantini</span></div>
+<div class="brand"><img src="icon.png" alt=""><span>piantini</span>
+<div class="lang" role="group" aria-label="Language / Lingua"><button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button></div></div>
 <div class="hero"><div>
 
 <h1><span class="en">A diary for your cries, to share with your friends.</span><span class="it">Il diario dei tuoi pianti, da condividere con gli amici.</span></h1>
@@ -79,7 +83,16 @@ html[lang="it"] div.it, html[lang="it"] p.it { display:block; }
 </footer>
 </main>
 <script>
-  if ((navigator.language || '').toLowerCase().startsWith('it')) document.documentElement.lang = 'it';
+
+  function setLang(l, save) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
+    if (save) try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved === 'it' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en');
+  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang, true); }; });
 </script>
 </body>
 </html>

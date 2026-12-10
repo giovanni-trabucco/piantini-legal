@@ -33,7 +33,16 @@ html[lang="it"] .en { display:none; } html[lang="it"] .it { display:inline; }
 </div>
 </main>
 <script>
-  if ((navigator.language || '').toLowerCase().startsWith('it')) document.documentElement.lang = 'it';
+
+  function setLang(l, save) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
+    if (save) try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved === 'it' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en');
+  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang, true); }; });
 </script>
 </body>
 </html>
