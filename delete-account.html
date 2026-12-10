@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>piantini · Delete your account</title>
+<link rel="icon" href="icon.png">
+<style>
+:root { --bg:#EAF6FF; --card:#fff; --ink:#16324F; --muted:#5B7A99; --primary:#2E9FF0; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0E1C2B; --card:#16283B; --ink:#E6F2FF; --muted:#9DB6CF; --primary:#5BBDF7; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 16px 64px; }
+.card { background:var(--card); border-radius:24px; padding: 24px 22px; }
+h1 { font-size: 30px; line-height:1.2; margin: 0 0 4px; }
+h2 { font-size: 19px; margin: 28px 0 6px; }
+p, li { color: var(--ink); }
+.muted { color: var(--muted); font-size: 14px; }
+a { color: var(--primary); }
+.logo { font-size: 40px; font-weight: 900; color: var(--primary); letter-spacing: -1px; margin-bottom: 12px; }
+ul { padding-left: 22px; }
+
+.it { display:none; }
+html[lang="it"] .en { display:none; } html[lang="it"] .it { display:block; }
+ol li { margin: 6px 0; }
+</style>
+</head>
+<body>
+<main>
+<div class="logo">piantini</div>
+<div class="card">
+<div class="en">
+<h1>Delete your piantini account</h1>
+<p><b>From the app</b> (the quickest way):</p>
+<ol><li>Open piantini and go to <b>Io</b> (Me).</li><li>Tap the gear (<b>Settings</b>).</li><li>Tap <b>Delete my account</b> and confirm.</li></ol>
+<p><b>Without the app:</b> write to <a href="mailto:support@gtlabs.me">support@gtlabs.me</a> from the email address of your account, asking to delete it. We do it within 30 days and confirm by email.</p>
+<p><b>What is deleted:</b> your profile, all your cries, photos, places, reactions, discussion messages, group memberships and notifications, permanently and at once. Copies may remain in encrypted backups for up to 30 days.</p>
+<p>To delete only some data (single cries, photos, or all cries in a period) without deleting the account, do it from the app.</p>
+</div>
+<div class="it">
+<h1>Eliminare il tuo account piantini</h1>
+<p><b>Dall’app</b> (il modo più veloce):</p>
+<ol><li>Apri piantini e vai su <b>Io</b>.</li><li>Tocca l’ingranaggio (<b>Impostazioni</b>).</li><li>Tocca <b>Elimina il mio account</b> e conferma.</li></ol>
+<p><b>Senza l’app:</b> scrivi a <a href="mailto:support@gtlabs.me">support@gtlabs.me</a> dall’indirizzo email del tuo account chiedendo di eliminarlo. Lo facciamo entro 30 giorni e te lo confermiamo per email.</p>
+<p><b>Cosa viene eliminato:</b> il profilo, tutti i tuoi piantini, foto, luoghi, reazioni, messaggi nelle discussioni, l’appartenenza ai gruppi e le notifiche, subito e per sempre. Alcune copie possono restare nei backup cifrati fino a 30 giorni.</p>
+<p>Per eliminare solo alcuni dati (singoli piantini, foto o tutti i piantini di un periodo) senza eliminare l’account, fallo dall’app.</p>
+</div>
+</div>
+</main>
+<script>
+
+  function setLang(l, save) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.lang === l); });
+    if (save) try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved === 'it' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en');
+  document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang, true); }; });
+</script>
+</body>
+</html>
