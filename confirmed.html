@@ -19,17 +19,18 @@ a { color: var(--primary); }
 .logo { font-size: 40px; font-weight: 900; color: var(--primary); letter-spacing: -1px; margin-bottom: 12px; }
 ul { padding-left: 22px; }
 
-.it { display:none; }
-html[lang="it"] .en { display:none; } html[lang="it"] .it { display:inline; }
+.it, .es { display:none; }
+html[lang="it"] .en, html[lang="es"] .en { display:none; } html[lang="it"] .it, html[lang="es"] .es { display:inline; }
 </style>
 </head>
 <body>
 <main>
-<div class="logo">piantini</div>
+<div class="logo"><span class="en">piantini</span><span class="it">piantini</span><span class="es">lloraditas</span></div>
 <div class="card">
-<h1><span class="en">Email confirmed</span><span class="it">Email confermata</span></h1>
+<h1><span class="en">Email confirmed</span><span class="it">Email confermata</span><span class="es">Correo confirmado</span></h1>
 <p><span class="en">All set. You can close this page and go back to the piantini app.</span>
-<span class="it">Fatto. Puoi chiudere questa pagina e tornare nell’app piantini.</span></p>
+<span class="it">Fatto. Puoi chiudere questa pagina e tornare nell’app piantini.</span>
+<span class="es">Listo. Puedes cerrar esta página y volver a la app lloraditas.</span></p>
 </div>
 </main>
 <script>
@@ -41,7 +42,8 @@ html[lang="it"] .en { display:none; } html[lang="it"] .it { display:inline; }
   }
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
-  setLang(saved === 'it' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en');
+  var nav = (navigator.language || '').toLowerCase().slice(0, 2);
+  setLang(saved === 'it' || saved === 'en' || saved === 'es' ? saved : nav === 'it' || nav === 'es' ? nav : 'en');
   document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang, true); }; });
 </script>
 </body>

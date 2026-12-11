@@ -24,19 +24,20 @@ ul { padding-left: 22px; }
 .code { font-size: 40px; font-weight: 900; letter-spacing: 6px; color: var(--primary); text-align:center; margin: 12px 0; }
 .btn { display:block; text-align:center; background:var(--primary); color:#fff; font-weight:800; text-decoration:none;
   padding:16px; border-radius:999px; font-size:18px; margin: 18px 0 8px; }
-.it { display:none; }
-html[lang="it"] .en { display:none; } html[lang="it"] .it { display:inline; }
+.it, .es { display:none; }
+html[lang="it"] .en, html[lang="es"] .en { display:none; } html[lang="it"] .it, html[lang="es"] .es { display:inline; }
 </style>
 </head>
 <body>
 <main>
-<div class="logo">😭 piantini</div>
+<div class="logo">😭 <span class="en">piantini</span><span class="it">piantini</span><span class="es">lloraditas</span></div>
 <div class="card">
-<h1><span class="en">You're invited to a crying group!</span><span class="it">Hai un invito per un gruppo di piantini!</span></h1>
-<p><span class="en">Open the invite in the piantini app:</span><span class="it">Apri l’invito nell’app piantini:</span></p>
-<a class="btn" id="open" href="#"><span class="en">Open in piantini</span><span class="it">Apri in piantini</span></a>
-<p class="muted"><span class="en">Doesn’t open? In the app go to Community → “＋ New / Join” and enter this code:</span>
-<span class="it">Non si apre? Nell’app vai su Community → “＋ Crea / Entra” e inserisci questo codice:</span></p>
+<h1><span class="en">You're invited to a crying group!</span><span class="it">Hai un invito per un gruppo di piantini!</span><span class="es">¡Te invitaron a un grupo de lloraditas!</span></h1>
+<p><span class="en">Open the invite in the piantini app:</span><span class="it">Apri l’invito nell’app piantini:</span><span class="es">Abre la invitación en la app lloraditas:</span></p>
+<a class="btn" id="open" href="#"><span class="en">Open in piantini</span><span class="it">Apri in piantini</span><span class="es">Abrir en lloraditas</span></a>
+<p class="muted"><span class="en">Doesn’t open? Open the app and, under “Join with a code”, enter this code:</span>
+<span class="it">Non si apre? Apri l’app e, in “Entra con un codice”, inserisci questo codice:</span>
+<span class="es">¿No se abre? Abre la app y, en “Unirme con un código”, escribe este código:</span></p>
 <div class="code" id="code">······</div>
 </div>
 </main>
@@ -49,7 +50,8 @@ html[lang="it"] .en { display:none; } html[lang="it"] .it { display:inline; }
   }
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
-  setLang(saved === 'it' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en');
+  var nav = (navigator.language || '').toLowerCase().slice(0, 2);
+  setLang(saved === 'it' || saved === 'en' || saved === 'es' ? saved : nav === 'it' || nav === 'es' ? nav : 'en');
   document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang, true); }; });
   var code = (new URLSearchParams(location.search).get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
   if (code) {

@@ -47,32 +47,35 @@ h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.5px; margin: 0 0 14p
 .lang button { font: inherit; font-size: 14px; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 6px 12px; cursor: pointer; }
 .lang button[aria-pressed="true"] { background: var(--primary); color: #fff; }
 footer { margin-top: 48px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.it { display:none; }
-html[lang="it"] .en { display:none; } html[lang="it"] .it { display:inline; }
-html[lang="it"] div.it, html[lang="it"] p.it { display:block; }
+.it, .es { display:none; }
+html[lang="it"] .en, html[lang="es"] .en { display:none; } html[lang="it"] .it, html[lang="es"] .es { display:inline; }
+html[lang="it"] div.it, html[lang="it"] p.it, html[lang="es"] div.es, html[lang="es"] p.es { display:block; }
 </style>
 </head>
 <body>
 <main>
-<div class="brand"><img src="icon.png" alt=""><span>piantini</span>
-<div class="lang" role="group" aria-label="Language / Lingua"><button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button></div></div>
+<div class="brand"><img src="icon.png" alt=""><span><span class="en">piantini</span><span class="it">piantini</span><span class="es">lloraditas</span></span>
+<div class="lang" role="group" aria-label="Language / Lingua / Idioma"><button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="es">ES</button></div></div>
 <div class="hero"><div>
 
-<h1><span class="en">A diary for your cries, to share with your friends.</span><span class="it">Il diario dei tuoi pianti, da condividere con gli amici.</span></h1>
-<p class="lead"><span class="en">Log every cry in a few seconds, see when and why it happens, and let your friends send you a hug.</span><span class="it">Registra ogni piantino in pochi secondi, scopri quando e perché succede, e lascia che gli amici ti mandino un abbraccio.</span></p>
+<h1><span class="en">A diary for your cries, to share with your friends.</span><span class="it">Il diario dei tuoi pianti, da condividere con gli amici.</span><span class="es">El diario de tus lloraditas, para compartir con tus amigos.</span></h1>
+<p class="lead"><span class="en">Log every cry in a few seconds, see when and why it happens, and let your friends send you a hug.</span><span class="it">Registra ogni piantino in pochi secondi, scopri quando e perché succede, e lascia che gli amici ti mandino un abbraccio.</span><span class="es">Anota cada lloradita en segundos, descubre cuándo y por qué pasa, y deja que tus amigos te manden un abrazo.</span></p>
 
-<div class="cta"><a class="store" href="https://apps.apple.com/app/id6844555206"><span class="en">Download on the App Store</span><span class="it">Scarica sull’App Store</span></a></div>
+<div class="cta"><a class="store" href="https://apps.apple.com/app/id6844555206"><span class="en">Download on the App Store</span><span class="it">Scarica sull’App Store</span><span class="es">Descárgala en el App Store</span></a></div>
 
 <div class="what">
-<p><b><span class="en">Log it</span><span class="it">Registralo</span></b>
+<p><b><span class="en">Log it</span><span class="it">Registralo</span><span class="es">Anótala</span></b>
 <span class="en">How hard, why, how long, the song that set you off, a photo, where you were.</span>
-<span class="it">Quanto forte, perché, quanto è durato, la canzone che ti ha fatto partire, una foto, dove eri.</span></p>
-<p><b><span class="en">Share it, or don't</span><span class="it">Condividilo, oppure no</span></b>
+<span class="it">Quanto forte, perché, quanto è durato, la canzone che ti ha fatto partire, una foto, dove eri.</span>
+<span class="es">Qué tan fuerte, por qué, cuánto duró, la canción que te hizo llorar, una foto, dónde estabas.</span></p>
+<p><b><span class="en">Share it, or don't</span><span class="it">Condividilo, oppure no</span><span class="es">Compártela, o no</span></b>
 <span class="en">Everything is private unless you share it with a small group of friends, who can react and talk about it.</span>
-<span class="it">Tutto resta privato, a meno che tu non lo condivida con un piccolo gruppo di amici, che possono reagire e parlarne.</span></p>
-<p><b><span class="en">Look back</span><span class="it">Guardati indietro</span></b>
+<span class="it">Tutto resta privato, a meno che tu non lo condivida con un piccolo gruppo di amici, che possono reagire e parlarne.</span>
+<span class="es">Todo es privado, a menos que lo compartas con un grupo pequeño de amigos, que pueden reaccionar y comentarlo.</span></p>
+<p><b><span class="en">Look back</span><span class="it">Guardati indietro</span><span class="es">Mira hacia atrás</span></b>
 <span class="en">A calendar, your most common reasons, a map of where you cried, and badges along the way.</span>
-<span class="it">Un calendario, i motivi più frequenti, la mappa dei posti dove hai pianto e qualche medaglia lungo la strada.</span></p>
+<span class="it">Un calendario, i motivi più frequenti, la mappa dei posti dove hai pianto e qualche medaglia lungo la strada.</span>
+<span class="es">Un calendario, tus motivos más frecuentes, el mapa de los lugares donde lloraste y algunas medallas en el camino.</span></p>
 </div>
 
 </div>
@@ -80,9 +83,9 @@ html[lang="it"] div.it, html[lang="it"] p.it { display:block; }
 </div>
 
 <footer>
-<a href="privacy.html" class="en">Privacy policy</a><a href="privacy-it.html" class="it">Privacy</a>
-<a href="terms.html" class="en">Terms of use</a><a href="terms-it.html" class="it">Termini d’uso</a>
-<span><span class="en">Contact:</span><span class="it">Contatti:</span> support@gtlabs.me</span>
+<a href="privacy.html" class="en">Privacy policy</a><a href="privacy-it.html" class="it">Privacy</a><a href="privacy-es.html" class="es">Privacidad</a>
+<a href="terms.html" class="en">Terms of use</a><a href="terms-it.html" class="it">Termini d’uso</a><a href="terms-es.html" class="es">Términos de uso</a>
+<span><span class="en">Contact:</span><span class="it">Contatti:</span><span class="es">Contacto:</span> support@gtlabs.me</span>
 </footer>
 </main>
 <script>
@@ -94,7 +97,8 @@ html[lang="it"] div.it, html[lang="it"] p.it { display:block; }
   }
   var saved = null;
   try { saved = localStorage.getItem('lang'); } catch (e) {}
-  setLang(saved === 'it' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('it') ? 'it' : 'en');
+  var nav = (navigator.language || '').toLowerCase().slice(0, 2);
+  setLang(saved === 'it' || saved === 'en' || saved === 'es' ? saved : nav === 'it' || nav === 'es' ? nav : 'en');
   document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang, true); }; });
 </script>
 </body>
