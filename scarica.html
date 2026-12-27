@@ -13,7 +13,7 @@
 <script>(function () {
   if (/[?&]web\b/.test(location.search)) return;
   var m = location.search.match(/[?&]da=([a-z0-9_-]{1,30})/i), src = m ? m[1].toLowerCase() : 'instagram';
-  var pt = '', ua = navigator.userAgent || '';
+  var pt = '129949833', ua = navigator.userAgent || '';
   if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
     location.replace('https://apps.apple.com/app/id6844555206' + (pt ? '?pt=' + pt + '&ct=' + src + '&mt=8' : ''));
   else if (/Android/.test(ua))
