@@ -21,24 +21,54 @@ a { color: var(--primary); }
 .logo { font-size: 40px; font-weight: 900; color: var(--primary); letter-spacing: -1px; margin-bottom: 12px; }
 ul { padding-left: 22px; }
 
-.code { font-size: 40px; font-weight: 900; letter-spacing: 6px; color: var(--primary); text-align:center; margin: 12px 0; }
+main { max-width: 520px; }
+.brand { display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+.brand img { width:52px; height:52px; border-radius:13px; }
+.brand span { font-size:26px; font-weight:900; color:var(--primary); letter-spacing:-0.5px; }
+h1 { font-size: 27px; line-height:1.2; margin: 0 0 18px; text-wrap: balance; }
+h2 { font-size: 17px; margin: 0 0 8px; }
 .btn { display:block; text-align:center; background:var(--primary); color:#fff; font-weight:800; text-decoration:none;
-  padding:16px; border-radius:999px; font-size:18px; margin: 18px 0 8px; }
+  padding:15px; border-radius:999px; font-size:18px; margin: 10px 0 0; }
+.btn.alt { background:transparent; color:var(--primary); border:2px solid var(--primary); padding:13px; }
+hr { border:0; border-top:1px solid rgba(46,159,240,.2); margin: 26px 0 22px; }
+ol { padding-left: 0; margin: 0; list-style: none; counter-reset: s; }
+ol > li { counter-increment: s; position: relative; padding-left: 38px; margin: 0 0 18px; }
+ol > li::before { content: counter(s); position:absolute; left:0; top:0; width:26px; height:26px; border-radius:50%;
+  background: rgba(46,159,240,.15); color: var(--primary); font-weight:800; font-size:14px; text-align:center; line-height:26px; }
+.stores a + a { margin-top: 10px; }
+.codebox { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px;
+  background: rgba(46,159,240,.1); border-radius:16px; padding: 10px 10px 10px 18px; }
+.code { font-size: 32px; font-weight: 900; letter-spacing: 5px; color: var(--primary); }
+.copy { font: inherit; font-weight:800; font-size:15px; color:#fff; background:var(--primary); border:0; border-radius:999px; padding:10px 16px; cursor:pointer; }
+.copied { font-size: 14px; color: var(--muted); min-height: 1.4em; margin: 6px 0 0; }
+.hidden { display:none !important; }
 .it, .es { display:none; }
 html[lang="it"] .en, html[lang="es"] .en { display:none; } html[lang="it"] .it, html[lang="es"] .es { display:inline; }
 </style>
 </head>
 <body>
 <main>
-<div class="logo">😭 <span class="en">piantini</span><span class="it">piantini</span><span class="es">lloraditas</span></div>
+<div class="brand"><img src="icon.png" alt=""><span><span class="en">piantini</span><span class="it">piantini</span><span class="es">lloraditas</span></span></div>
 <div class="card">
-<h1><span class="en">You're invited to a crying group!</span><span class="it">Hai un invito per un gruppo di piantini!</span><span class="es">¡Te invitaron a un grupo de lloraditas!</span></h1>
-<p><span class="en">Open the invite in the piantini app:</span><span class="it">Apri l’invito nell’app piantini:</span><span class="es">Abre la invitación en la app lloraditas:</span></p>
-<a class="btn" id="open" href="#"><span class="en">Open in piantini</span><span class="it">Apri in piantini</span><span class="es">Abrir en lloraditas</span></a>
-<p class="muted"><span class="en">Doesn’t open? Open the app and, under “Join with a code”, enter this code:</span>
-<span class="it">Non si apre? Apri l’app e, in “Entra con un codice”, inserisci questo codice:</span>
-<span class="es">¿No se abre? Abre la app y, en “Unirme con un código”, escribe este código:</span></p>
-<div class="code" id="code">······</div>
+<h1><span class="en">You're invited to a crying group 😭</span><span class="it">Hai un invito per un gruppo di piantini 😭</span><span class="es">Te invitaron a un grupo de lloraditas 😭</span></h1>
+
+<h2><span class="en">Already have the app?</span><span class="it">Hai già l’app?</span><span class="es">¿Ya tienes la app?</span></h2>
+<a class="btn" id="open" href="#"><span class="en">Open the invite</span><span class="it">Apri l’invito</span><span class="es">Abrir la invitación</span></a>
+
+<hr>
+
+<h2><span class="en">Don’t have it yet?</span><span class="it">Non ce l’hai ancora?</span><span class="es">¿Todavía no la tienes?</span></h2>
+<ol>
+<li><span class="en">Download it:</span><span class="it">Scaricala:</span><span class="es">Descárgala:</span>
+<div class="stores">
+<a class="btn alt store" id="ios" href="https://apps.apple.com/app/id6844555206"><span class="en">App Store</span><span class="it">App Store</span><span class="es">App Store</span></a>
+<a class="btn alt store" id="android" href="https://play.google.com/store/apps/details?id=me.gtlabs.piantini"><span class="en">Google Play</span><span class="it">Google Play</span><span class="es">Google Play</span></a>
+</div></li>
+<li><span class="en">Open it, create your account and tap “Cry together”, then “Join with a code”.</span><span class="it">Aprila, crea il tuo account e tocca “Piangi in compagnia”, poi “Entra con un codice”.</span><span class="es">Ábrela, crea tu cuenta y toca “Llora acompañado”, luego “Unirme con un código”.</span></li>
+<li id="codestep"><span class="en">Enter this code:</span><span class="it">Inserisci questo codice:</span><span class="es">Escribe este código:</span>
+<div class="codebox"><span class="code" id="code">······</span><button class="copy" id="copy" type="button"><span class="en">Copy</span><span class="it">Copia</span><span class="es">Copiar</span></button></div>
+<p class="copied hidden" id="copied"><span class="en">Code copied. Paste it in the app after installing.</span><span class="it">Codice copiato. Incollalo nell’app dopo averla installata.</span><span class="es">Código copiado. Pégalo en la app después de instalarla.</span></p></li>
+</ol>
 </div>
 </main>
 <script>
@@ -54,11 +84,52 @@ html[lang="it"] .en, html[lang="es"] .en { display:none; } html[lang="it"] .it, 
   setLang(saved === 'it' || saved === 'en' || saved === 'es' ? saved : nav === 'it' || nav === 'es' ? nav : 'en');
   document.querySelectorAll('.lang button').forEach(function (b) { b.onclick = function () { setLang(b.dataset.lang, true); }; });
   var code = (new URLSearchParams(location.search).get('code') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
+  var ua = navigator.userAgent || '';
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  // Store links say where the install came from (App Store Connect campaigns, Play Console referrer).
+  var pt = '129949833';
+  document.getElementById('ios').href = 'https://apps.apple.com/app/id6844555206' + (pt ? '?pt=' + pt + '&ct=invito&mt=8' : '');
+  document.getElementById('android').href = 'https://play.google.com/store/apps/details?id=me.gtlabs.piantini&referrer=' + encodeURIComponent('utm_source=invito&utm_medium=link&utm_campaign=invito');
+  // On a phone, only its own store.
+  if (ios) document.getElementById('android').classList.add('hidden');
+  if (android) document.getElementById('ios').classList.add('hidden');
+
+  function copyCode() {
+    var done = function () { document.getElementById('copied').classList.remove('hidden'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () {});
+    else {
+      var t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select();
+      try { if (document.execCommand('copy')) done(); } catch (e) {}
+      t.remove();
+    }
+  }
+
   if (code) {
     document.getElementById('code').textContent = code;
     var link = 'piantini://join/' + code;
+    // Android: an intent link opens the app if it's installed, and Google Play if it isn't.
+    if (android) link = 'intent://join/' + code + '#Intent;scheme=piantini;package=me.gtlabs.piantini;S.browser_fallback_url='
+      + encodeURIComponent(document.getElementById('android').href) + ';end';
     document.getElementById('open').href = link;
-    location.href = link;
+    document.getElementById('copy').onclick = copyCode;
+    // Going to the store by hand: take the code along, so it's ready to paste after installing.
+    document.querySelectorAll('.store').forEach(function (a) { a.addEventListener('click', copyCode); });
+    // ?web shows the page without leaving it (to look at it on a phone).
+    if (!/[?&]web\b/.test(location.search)) {
+      location.href = link;
+      // iPhone: Safari can't tell whether the app is there. If the page is still on screen after a
+      // moment, the app didn't open: go to the App Store. Leaving the page (the app opened) cancels it.
+      if (ios) {
+        var toStore = setTimeout(function () { if (!document.hidden) location.href = document.getElementById('ios').href; }, 2500);
+        var cancel = function () { clearTimeout(toStore); };
+        document.addEventListener('visibilitychange', function () { if (document.hidden) cancel(); });
+        window.addEventListener('pagehide', cancel);
+        window.addEventListener('blur', cancel);
+      }
+    }
+  } else {
+    document.getElementById('codestep').classList.add('hidden');
   }
 </script>
 </body>
