@@ -122,16 +122,12 @@ html[lang="it"] .en, html[lang="es"] .en { display:none; } html[lang="it"] .it, 
     document.querySelectorAll('.store').forEach(function (a) { a.addEventListener('click', copyCode); });
     // ?web shows the page without leaving it (to look at it on a phone).
     if (auto && !/[?&]web\b/.test(location.search)) {
-      location.href = link;
-      // iPhone: Safari can't tell whether the app is there. If the page is still on screen after a
-      // moment, the app didn't open: go to the App Store. Leaving the page (the app opened) cancels it.
-      if (ios) {
-        var toStore = setTimeout(function () { if (!document.hidden) location.href = document.getElementById('ios').href; }, 2500);
-        var cancel = function () { clearTimeout(toStore); };
-        document.addEventListener('visibilitychange', function () { if (document.hidden) cancel(); });
-        window.addEventListener('pagehide', cancel);
-        window.addEventListener('blur', cancel);
-      }
+      // iPhone: since 1.5.2 an iPhone with the app opens the invite link in the app (Universal Links),
+      // so whoever lands on this page in Safari doesn't have it (or has an older version, which the
+      // App Store then offers to update). Straight to the App Store, without first trying the app
+      // (that only produced Safari's "invalid address" alert). Back in Safari: the page, with the code.
+      // Android: the intent link opens the app if it's there, Google Play if it isn't.
+      location.href = ios ? document.getElementById('ios').href : link;
     }
   } else {
     document.getElementById('codestep').classList.add('hidden');
