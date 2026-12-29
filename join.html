@@ -87,11 +87,12 @@ html[lang="it"] .en, html[lang="es"] .en { display:none; } html[lang="it"] .it, 
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);
-  // Browsers inside other apps (Instagram, Facebook, Telegram, Android WebViews) and Chrome/Firefox/Edge
-  // on iPhone often block a jump to another app that the visitor didn't tap: there, no automatic
-  // jumps, just the buttons. The automatic jump is for Safari on iPhone and Chrome/Samsung on Android.
+  // iPhone, any browser (Safari, Chrome, inside other apps): straight to the App Store (see below).
+  // At worst the browser ignores it and the page shows its buttons.
+  // Android: browsers inside other apps (Instagram, Facebook, Telegram, WebViews) can turn the intent
+  // link into an error page, so there no automatic jump, just the buttons.
   var inApp = /; wv\)|Instagram|FBAN|FBAV|FB_IAB|Telegram|Line\/|GSA\//.test(ua);
-  var auto = !inApp && (android || (ios && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)));
+  var auto = ios || (android && !inApp);
   // Store links say where the install came from (App Store Connect campaigns, Play Console referrer).
   var pt = '129949833';
   document.getElementById('ios').href = 'https://apps.apple.com/app/id6844555206' + (pt ? '?pt=' + pt + '&ct=invito&mt=8' : '');
