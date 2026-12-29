@@ -87,6 +87,11 @@ html[lang="it"] .en, html[lang="es"] .en { display:none; } html[lang="it"] .it, 
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var android = /Android/.test(ua);
+  // Browsers inside other apps (Instagram, Facebook, Telegram, Android WebViews) and Chrome/Firefox/Edge
+  // on iPhone often block a jump to another app that the visitor didn't tap: there, no automatic
+  // jumps, just the buttons. The automatic jump is for Safari on iPhone and Chrome/Samsung on Android.
+  var inApp = /; wv\)|Instagram|FBAN|FBAV|FB_IAB|Telegram|Line\/|GSA\//.test(ua);
+  var auto = !inApp && (android || (ios && /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua)));
   // Store links say where the install came from (App Store Connect campaigns, Play Console referrer).
   var pt = '129949833';
   document.getElementById('ios').href = 'https://apps.apple.com/app/id6844555206' + (pt ? '?pt=' + pt + '&ct=invito&mt=8' : '');
@@ -116,7 +121,7 @@ html[lang="it"] .en, html[lang="es"] .en { display:none; } html[lang="it"] .it, 
     // Going to the store by hand: take the code along, so it's ready to paste after installing.
     document.querySelectorAll('.store').forEach(function (a) { a.addEventListener('click', copyCode); });
     // ?web shows the page without leaving it (to look at it on a phone).
-    if (!/[?&]web\b/.test(location.search)) {
+    if (auto && !/[?&]web\b/.test(location.search)) {
       location.href = link;
       // iPhone: Safari can't tell whether the app is there. If the page is still on screen after a
       // moment, the app didn't open: go to the App Store. Leaving the page (the app opened) cancels it.

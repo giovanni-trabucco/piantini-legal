@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "YYLFGEBV47.com.giovannitrabucco.piantini"
+        ],
+        "appID": "YYLFGEBV47.com.giovannitrabucco.piantini",
+        "components": [
+          {
+            "/": "/join*"
+          }
+        ],
+        "paths": [
+          "/join*"
+        ]
+      }
+    ]
+  }
+}
